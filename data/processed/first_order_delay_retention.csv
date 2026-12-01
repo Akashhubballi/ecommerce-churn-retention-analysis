@@ -1,0 +1,6 @@
+first_delay_bucket,mature_customers,repeat_customers,repeat_rate_pct,avg_first_review,avg_ltv
+1. Early (>3d early),49517,2014,4.07,4.28,162.76
+2. On Time (-3d to 0d),2694,93,3.45,3.93,162.54
+3. Slightly Late (1-5d),1505,49,3.26,2.89,173.01
+4. Moderately Late (6-14d),1375,45,3.27,1.72,192.71
+5. Severely Late (15d+),943,25,2.65,1.67,189.5

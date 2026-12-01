@@ -1,0 +1,4 @@
+churn_status,customers,total_revenue,avg_monetary,avg_frequency,avg_recency_days,avg_review_score,late_order_customer_pct,customer_share_pct
+Active,18514,3123158.92,168.69,1.04,44.56,4.31,3.81,19.83
+At-Risk,19706,3344984.78,169.74,1.04,136.48,4.08,10.17,21.11
+Churned,55130,8953082.61,162.4,1.03,338.38,4.13,6.87,59.06
