@@ -19,6 +19,7 @@ st.set_page_config(
 # ==================================================
 
 BASE_DIR = Path(__file__).resolve().parent
+
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 POWERBI_DIR = BASE_DIR / "data" / "powerbi_exports"
 
@@ -45,7 +46,14 @@ def get_data(name):
     return datasets.get(name)
 
 
+# ==================================================
+# HELPER FUNCTIONS
+# ==================================================
+
 def find_column(df, candidates):
+    if df is None:
+        return None
+
     lookup = {str(c).lower(): c for c in df.columns}
 
     for candidate in candidates:
@@ -56,6 +64,7 @@ def find_column(df, candidates):
 
 
 def show_bar_chart(df, x_candidates, y_candidates, title):
+
     if df is None or df.empty:
         st.info(f"No data available for {title}.")
         return
@@ -64,14 +73,22 @@ def show_bar_chart(df, x_candidates, y_candidates, title):
     y_col = find_column(df, y_candidates)
 
     if x_col and y_col:
+
         chart_df = df.copy()
+
         chart_df[y_col] = pd.to_numeric(
-            chart_df[y_col], errors="coerce"
+            chart_df[y_col],
+            errors="coerce"
         )
+
         chart_df = chart_df.dropna(subset=[y_col])
 
         if not chart_df.empty:
-            chart_df = chart_df.sort_values(y_col, ascending=False)
+
+            chart_df = chart_df.sort_values(
+                y_col,
+                ascending=False
+            )
 
             fig = px.bar(
                 chart_df,
@@ -89,7 +106,11 @@ def show_bar_chart(df, x_candidates, y_candidates, title):
                 coloraxis_showscale=False
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
             return
 
     st.warning(f"Required columns not found for {title}.")
@@ -162,6 +183,7 @@ if page == "Executive Overview":
     left, right = st.columns(2)
 
     with left:
+
         monthly = get_data("eda_monthly_trends")
 
         show_bar_chart(
@@ -172,6 +194,7 @@ if page == "Executive Overview":
         )
 
     with right:
+
         category = get_data("eda_category_performance")
 
         show_bar_chart(
@@ -188,6 +211,7 @@ if page == "Executive Overview":
     col1, col2 = st.columns(2)
 
     with col1:
+
         st.info(
             "**Customer Retention:** Repeat purchase rate is 3.0%, "
             "indicating an opportunity to improve repeat purchases."
@@ -199,6 +223,7 @@ if page == "Executive Overview":
         )
 
     with col2:
+
         st.info(
             "**Delivery Performance:** Late delivery rate is 6.77%."
         )
@@ -229,6 +254,7 @@ elif page == "Customer Churn":
     col1, col2 = st.columns(2)
 
     with col1:
+
         show_bar_chart(
             churn,
             ["churn_status", "lifecycle_stage", "status", "customer_status"],
@@ -237,9 +263,10 @@ elif page == "Customer Churn":
         )
 
     with col2:
+
         show_bar_chart(
             category_churn,
-            ["first_order_category"],
+            ["first_order_category", "product_category_name_english"],
             ["churn_rate_pct"],
             "Churn Rate by First Order Category"
         )
@@ -250,8 +277,12 @@ elif page == "Customer Churn":
 
     show_bar_chart(
         review_churn,
-        ["first_order_review", "first_review_score",
-         "review_score", "review_category"],
+        [
+            "first_order_review",
+            "first_review_score",
+            "review_score",
+            "review_category"
+        ],
         ["churn_rate_pct"],
         "Churn Rate by First Review"
     )
@@ -295,11 +326,13 @@ elif page == "Cohort Retention":
             chart_data = retention.copy()
 
             chart_data[rate_col] = pd.to_numeric(
-                chart_data[rate_col], errors="coerce"
+                chart_data[rate_col],
+                errors="coerce"
             )
 
             chart_data[period_col] = pd.to_numeric(
-                chart_data[period_col], errors="coerce"
+                chart_data[period_col],
+                errors="coerce"
             )
 
             pivot = chart_data.pivot_table(
@@ -317,17 +350,33 @@ elif page == "Cohort Retention":
                 title="Customer Cohort Retention Heatmap"
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
 
         else:
-            st.warning("Could not identify the cohort retention columns.")
-            st.dataframe(retention, use_container_width=True)
+
+            st.warning(
+                "Could not identify the cohort retention columns."
+            )
+
+            st.dataframe(
+                retention,
+                use_container_width=True
+            )
 
     elif matrix is not None:
+
         st.subheader("Cohort Retention Matrix")
-        st.dataframe(matrix, use_container_width=True)
+
+        st.dataframe(
+            matrix,
+            use_container_width=True
+        )
 
     else:
+
         st.warning("Cohort retention dataset is unavailable.")
 
 
@@ -370,10 +419,17 @@ elif page == "RFM Segmentation":
                 template="plotly_dark"
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
 
         st.subheader("RFM Segment Summary")
-        st.dataframe(summary, use_container_width=True)
+
+        st.dataframe(
+            summary,
+            use_container_width=True
+        )
 
     if rfm is not None:
 
@@ -387,6 +443,7 @@ elif page == "RFM Segmentation":
         )
 
     if summary is None and rfm is None:
+
         st.warning("RFM datasets are unavailable.")
 
 
@@ -442,6 +499,7 @@ elif page == "Dataset Explorer":
 
     col1.metric("Rows", f"{df.shape[0]:,}")
     col2.metric("Columns", f"{df.shape[1]:,}")
+
     col3.metric(
         "Missing Values",
         f"{df.isna().sum().sum():,}"
