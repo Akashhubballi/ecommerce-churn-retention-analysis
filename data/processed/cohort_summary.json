@@ -1,0 +1,20 @@
+{
+  "total_cohorts": 23,
+  "largest_cohort": "2017-11",
+  "largest_cohort_size": 7059,
+  "repeat_buyers_with_2plus_orders": 2801,
+  "median_days_to_2nd_order_all": 29.0,
+  "median_days_to_2nd_order_1plus_day": 76.8,
+  "p75_days_to_2nd_order_1plus_day": 179.6,
+  "p90_days_to_2nd_order_1plus_day": 292.6,
+  "avg_m1_retention_pct": 5.452,
+  "weighted_m1_retention_pct": 0.484,
+  "avg_m2_retention_pct": 0.338,
+  "weighted_m2_retention_pct": 0.337,
+  "avg_m3_retention_pct": 0.25,
+  "weighted_m3_retention_pct": 0.256,
+  "avg_m6_retention_pct": 0.27,
+  "weighted_m6_retention_pct": 0.232,
+  "avg_m12_retention_pct": 0.213,
+  "weighted_m12_retention_pct": 0.168
+}

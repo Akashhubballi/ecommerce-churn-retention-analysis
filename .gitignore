@@ -1,0 +1,18 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Large raw/processed datasets (reproducible via src/download_data.py & src/run_all.py)
+data/raw/*.csv
+data/processed/*.csv
+data/powerbi_exports/*.csv
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

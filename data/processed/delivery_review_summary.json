@@ -1,0 +1,110 @@
+{
+  "overall_late_delivery_rate_pct": 6.77,
+  "pearson_delay_vs_review": -0.2674,
+  "spearman_delay_vs_review": -0.1764,
+  "delay_bucket_review_impact": [
+    {
+      "delay_bucket": "1. Early (>3d early)",
+      "orders": 83458,
+      "avg_actual_delivery_days": 10.53,
+      "avg_review_score": 4.3,
+      "pct_1_star": 6.51,
+      "pct_5_star": 62.85,
+      "order_share_pct": 87.1
+    },
+    {
+      "delay_bucket": "2. On Time (-3d to 0d)",
+      "orders": 5985,
+      "avg_actual_delivery_days": 16.55,
+      "avg_review_score": 4.11,
+      "pct_1_star": 8.07,
+      "pct_5_star": 54.12,
+      "order_share_pct": 6.25
+    },
+    {
+      "delay_bucket": "3. Slightly Late (1-5d)",
+      "orders": 2722,
+      "avg_actual_delivery_days": 24.3,
+      "avg_review_score": 2.99,
+      "pct_1_star": 33.61,
+      "pct_5_star": 28.29,
+      "order_share_pct": 2.84
+    },
+    {
+      "delay_bucket": "4. Moderately Late (6-14d)",
+      "orders": 2324,
+      "avg_actual_delivery_days": 33.01,
+      "avg_review_score": 1.74,
+      "pct_1_star": 68.63,
+      "pct_5_star": 8.13,
+      "order_share_pct": 2.43
+    },
+    {
+      "delay_bucket": "5. Severely Late (15d+)",
+      "orders": 1335,
+      "avg_actual_delivery_days": 54.46,
+      "avg_review_score": 1.72,
+      "pct_1_star": 68.99,
+      "pct_5_star": 7.19,
+      "order_share_pct": 1.39
+    }
+  ],
+  "mature_first_delay_retention": [
+    {
+      "first_delay_bucket": "1. Early (>3d early)",
+      "mature_customers": 49517,
+      "repeat_customers": 2014,
+      "repeat_rate_pct": 4.07,
+      "avg_first_review": 4.28,
+      "avg_ltv": 162.76
+    },
+    {
+      "first_delay_bucket": "2. On Time (-3d to 0d)",
+      "mature_customers": 2694,
+      "repeat_customers": 93,
+      "repeat_rate_pct": 3.45,
+      "avg_first_review": 3.93,
+      "avg_ltv": 162.54
+    },
+    {
+      "first_delay_bucket": "3. Slightly Late (1-5d)",
+      "mature_customers": 1505,
+      "repeat_customers": 49,
+      "repeat_rate_pct": 3.26,
+      "avg_first_review": 2.89,
+      "avg_ltv": 173.01
+    },
+    {
+      "first_delay_bucket": "4. Moderately Late (6-14d)",
+      "mature_customers": 1375,
+      "repeat_customers": 45,
+      "repeat_rate_pct": 3.27,
+      "avg_first_review": 1.72,
+      "avg_ltv": 192.71
+    },
+    {
+      "first_delay_bucket": "5. Severely Late (15d+)",
+      "mature_customers": 943,
+      "repeat_customers": 25,
+      "repeat_rate_pct": 2.65,
+      "avg_first_review": 1.67,
+      "avg_ltv": 189.5
+    }
+  ],
+  "mature_ontime_vs_late": [
+    {
+      "first_order_late": 0,
+      "customers": 52211,
+      "repeat_rate_pct": 4.04,
+      "avg_first_review": 4.27,
+      "avg_ltv": 162.75
+    },
+    {
+      "first_order_late": 1,
+      "customers": 3823,
+      "repeat_rate_pct": 3.11,
+      "avg_first_review": 2.17,
+      "avg_ltv": 184.16
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "churn_threshold_days": 180,
+  "at_risk_threshold_days": 90,
+  "total_customers": 93350,
+  "status_breakdown": [
+    {
+      "churn_status": "Active",
+      "customers": 18514,
+      "total_revenue": 3123158.92,
+      "avg_monetary": 168.69,
+      "avg_frequency": 1.04,
+      "avg_recency_days": 44.56,
+      "avg_review_score": 4.31,
+      "late_order_customer_pct": 3.81,
+      "customer_share_pct": 19.83
+    },
+    {
+      "churn_status": "At-Risk",
+      "customers": 19706,
+      "total_revenue": 3344984.78,
+      "avg_monetary": 169.74,
+      "avg_frequency": 1.04,
+      "avg_recency_days": 136.48,
+      "avg_review_score": 4.08,
+      "late_order_customer_pct": 10.17,
+      "customer_share_pct": 21.11
+    },
+    {
+      "churn_status": "Churned",
+      "customers": 55130,
+      "total_revenue": 8953082.61,
+      "avg_monetary": 162.4,
+      "avg_frequency": 1.03,
+      "avg_recency_days": 338.38,
+      "avg_review_score": 4.13,
+      "late_order_customer_pct": 6.87,
+      "customer_share_pct": 59.06
+    }
+  ],
+  "mature_cohort_customers_180d_plus": 56034,
+  "mature_cohort_churn_rate_pct": 98.39,
+  "mature_churn_by_review": [
+    {
+      "first_order_review_score": 1.0,
+      "customers": 5611,
+      "repeat_rate_pct": 3.69,
+      "churn_rate_pct": 97.84,
+      "avg_ltv": 198.0
+    },
+    {
+      "first_order_review_score": 2.0,
+      "customers": 1783,
+      "repeat_rate_pct": 3.59,
+      "churn_rate_pct": 98.49,
+      "avg_ltv": 171.19
+    },
+    {
+      "first_order_review_score": 3.0,
+      "customers": 4863,
+      "repeat_rate_pct": 3.74,
+      "churn_rate_pct": 98.5,
+      "avg_ltv": 153.43
+    },
+    {
+      "first_order_review_score": 4.0,
+      "customers": 11162,
+      "repeat_rate_pct": 3.63,
+      "churn_rate_pct": 98.56,
+      "avg_ltv": 157.55
+    },
+    {
+      "first_order_review_score": 5.0,
+      "customers": 32196,
+      "repeat_rate_pct": 4.2,
+      "churn_rate_pct": 98.39,
+      "avg_ltv": 161.39
+    }
+  ]
+}

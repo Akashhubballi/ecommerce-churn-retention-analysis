@@ -1,0 +1,142 @@
+-- ============================================================================
+-- Power BI DAX Measure Library
+-- Project: E-Commerce Customer Retention & Churn Analysis
+-- Model Tables:
+--   - fact_orders (linked via customer_unique_id -> dim_customers, order_date -> dim_date)
+--   - dim_customers
+--   - dim_date
+--   - fact_cohort_retention
+--   - agg_first_order_delay_retention
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. CORE REVENUE & ORDER KPIs
+-- ----------------------------------------------------------------------------
+Total Revenue =
+SUM(fact_orders[order_revenue])
+
+Total Delivered Orders =
+DISTINCTCOUNT(fact_orders[order_id])
+
+Unique Customers =
+DISTINCTCOUNT(fact_orders[customer_unique_id])
+
+Average Order Value (AOV) =
+DIVIDE([Total Revenue], [Total Delivered Orders], 0)
+
+Customer Lifetime Value (Avg LTV) =
+DIVIDE([Total Revenue], [Unique Customers], 0)
+
+MoM Revenue Growth % =
+VAR CurrentRev = [Total Revenue]
+VAR PrevMonthRev =
+    CALCULATE(
+        [Total Revenue],
+        DATEADD(dim_date[date], -1, MONTH)
+    )
+RETURN
+    DIVIDE(CurrentRev - PrevMonthRev, PrevMonthRev, BLANK())
+
+-- ----------------------------------------------------------------------------
+-- 2. RETENTION & REPEAT PURCHASE KPIs
+-- ----------------------------------------------------------------------------
+Repeat Customers (2+ Orders) =
+CALCULATE(
+    DISTINCTCOUNT(dim_customers[customer_unique_id]),
+    dim_customers[frequency] >= 2
+)
+
+One-Time Buyers =
+CALCULATE(
+    DISTINCTCOUNT(dim_customers[customer_unique_id]),
+    dim_customers[frequency] = 1
+)
+
+Repeat Purchase Rate % =
+DIVIDE(
+    [Repeat Customers (2+ Orders)],
+    DISTINCTCOUNT(dim_customers[customer_unique_id]),
+    0
+)
+
+Cohort Retention Rate % =
+DIVIDE(
+    SUM(fact_cohort_retention[active_customers]),
+    SUM(fact_cohort_retention[cohort_size]),
+    0
+)
+
+-- ----------------------------------------------------------------------------
+-- 3. CHURN & RISK KPIs
+-- ----------------------------------------------------------------------------
+Churned Customers (>180d) =
+CALCULATE(
+    DISTINCTCOUNT(dim_customers[customer_unique_id]),
+    dim_customers[churn_status] = "Churned"
+)
+
+At-Risk Customers (91-180d) =
+CALCULATE(
+    DISTINCTCOUNT(dim_customers[customer_unique_id]),
+    dim_customers[churn_status] = "At-Risk"
+)
+
+Active Customers (<=90d) =
+CALCULATE(
+    DISTINCTCOUNT(dim_customers[customer_unique_id]),
+    dim_customers[churn_status] = "Active"
+)
+
+Customer Churn Rate % =
+DIVIDE(
+    [Churned Customers (>180d)],
+    DISTINCTCOUNT(dim_customers[customer_unique_id]),
+    0
+)
+
+Revenue at Risk (At-Risk + High-Value At Risk) =
+CALCULATE(
+    SUM(dim_customers[monetary]),
+    dim_customers[rfm_segment] IN {"At Risk (High-Value)", "Needs Attention"}
+)
+
+Churned Historical Revenue =
+CALCULATE(
+    SUM(dim_customers[monetary]),
+    dim_customers[churn_status] = "Churned"
+)
+
+-- ----------------------------------------------------------------------------
+-- 4. DELIVERY SLA & CUSTOMER EXPERIENCE KPIs
+-- ----------------------------------------------------------------------------
+Late Orders Count =
+CALCULATE(
+    [Total Delivered Orders],
+    fact_orders[is_late_delivery] = 1
+)
+
+Late Delivery Rate % =
+DIVIDE([Late Orders Count], [Total Delivered Orders], 0)
+
+Avg Delivery Days =
+AVERAGE(fact_orders[actual_delivery_days])
+
+Avg Delivery Delay Days =
+AVERAGE(fact_orders[delivery_delay_days])
+
+Avg Review Score =
+AVERAGE(fact_orders[review_score])
+
+1-Star Review Rate % =
+DIVIDE(
+    CALCULATE([Total Delivered Orders], fact_orders[review_score] = 1),
+    CALCULATE([Total Delivered Orders], NOT(ISBLANK(fact_orders[review_score]))),
+    0
+)
+
+Mature Repeat Rate (Delay Impact) =
+DIVIDE(
+    SUM(agg_first_order_delay_retention[repeat_customers]),
+    SUM(agg_first_order_delay_retention[mature_customers]),
+    0
+)

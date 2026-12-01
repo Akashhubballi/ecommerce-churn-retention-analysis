@@ -1,0 +1,82 @@
+{
+  "customers": {
+    "raw_rows": 99441,
+    "clean_rows": 99441,
+    "unique_customer_ids": 99441,
+    "unique_customers_real": 96096,
+    "nulls_after": {
+      "customer_id": 0,
+      "customer_unique_id": 0,
+      "customer_zip_code_prefix": 0,
+      "customer_city": 0,
+      "customer_state": 0
+    }
+  },
+  "orders": {
+    "raw_rows": 99441,
+    "dedup_rows": 99441,
+    "delivered_raw_count": 96478,
+    "delivered_missing_delivery_ts": 8,
+    "delivered_before_purchase_removed": 0,
+    "carrier_before_purchase_nullified": 165,
+    "orders_delivered_valid": 96470,
+    "min_purchase_ts": "2016-09-04 21:15:19",
+    "max_purchase_ts": "2018-10-17 17:30:18",
+    "status_counts": {
+      "delivered": 96478,
+      "shipped": 1107,
+      "canceled": 625,
+      "unavailable": 609,
+      "invoiced": 314,
+      "processing": 301,
+      "created": 5,
+      "approved": 2
+    }
+  },
+  "order_items": {
+    "raw_rows": 112650,
+    "clean_rows": 112650,
+    "invalid_rows_removed": 0,
+    "total_price_sum": 13591643.7,
+    "total_gmv_sum": 15843553.24
+  },
+  "order_payments": {
+    "raw_rows": 103886,
+    "clean_rows": 103883,
+    "removed_rows": 3,
+    "payment_type_counts": {
+      "credit_card": 76795,
+      "boleto": 19784,
+      "voucher": 5775,
+      "debit_card": 1529
+    },
+    "total_payment_value": 16008872.12
+  },
+  "order_reviews": {
+    "raw_rows": 99224,
+    "duplicate_order_reviews_collapsed": 551,
+    "clean_rows_1_per_order": 98673,
+    "avg_review_score": 4.0864,
+    "score_distribution": {
+      "1": 11363,
+      "2": 3131,
+      "3": 8133,
+      "4": 19038,
+      "5": 57008
+    }
+  },
+  "products": {
+    "raw_rows": 32951,
+    "clean_rows": 32951,
+    "missing_category_filled_unknown": 610,
+    "unique_english_categories": 74
+  },
+  "fact_orders": {
+    "rows": 96470,
+    "unique_customers": 93350,
+    "total_revenue": 15421226.31,
+    "total_gmv": 15418394.83,
+    "avg_order_value": 159.86,
+    "snapshot_date": "2018-08-29 15:00:37"
+  }
+}

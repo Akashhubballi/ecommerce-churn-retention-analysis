@@ -1,0 +1,47 @@
+{
+  "total_orders_all_statuses": 99441,
+  "delivered_orders": 96470,
+  "unique_delivered_customers": 93350,
+  "repeat_customers_2plus_orders": 2801,
+  "one_time_buyers": 90549,
+  "repeat_purchase_rate_pct": 3.0,
+  "total_revenue_brl": 15421226.31,
+  "avg_order_value_brl": 159.86,
+  "median_order_value_brl": 105.28,
+  "peak_month": "2017-11",
+  "peak_month_revenue_brl": 1153393.22,
+  "top_3_categories": [
+    {
+      "product_category_name_english": "health_beauty",
+      "product_revenue": 1233131.72,
+      "revenue_share_pct": 9.33
+    },
+    {
+      "product_category_name_english": "watches_gifts",
+      "product_revenue": 1165898.98,
+      "revenue_share_pct": 8.82
+    },
+    {
+      "product_category_name_english": "bed_bath_table",
+      "product_revenue": 1023434.76,
+      "revenue_share_pct": 7.74
+    }
+  ],
+  "top_3_states": [
+    {
+      "customer_state": "SP",
+      "revenue": 5769224.73,
+      "revenue_share_pct": 37.41
+    },
+    {
+      "customer_state": "RJ",
+      "revenue": 2055690.45,
+      "revenue_share_pct": 13.33
+    },
+    {
+      "customer_state": "MG",
+      "revenue": 1819277.61,
+      "revenue_share_pct": 11.8
+    }
+  ]
+}

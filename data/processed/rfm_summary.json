@@ -1,0 +1,94 @@
+{
+  "snapshot_date": "2018-08-29",
+  "total_customers_scored": 93350,
+  "segments": [
+    {
+      "rfm_segment": "Potential Loyalists",
+      "customer_count": 21827,
+      "total_revenue": 5156901.87,
+      "avg_recency_days": 90.48,
+      "avg_frequency": 1.0,
+      "avg_monetary": 236.26,
+      "avg_review_score": 4.17,
+      "customer_share_pct": 23.38,
+      "revenue_share_pct": 33.44
+    },
+    {
+      "rfm_segment": "At Risk (High-Value)",
+      "customer_count": 14776,
+      "total_revenue": 4534794.95,
+      "avg_recency_days": 392.5,
+      "avg_frequency": 1.07,
+      "avg_monetary": 306.9,
+      "avg_review_score": 4.13,
+      "customer_share_pct": 15.83,
+      "revenue_share_pct": 29.41
+    },
+    {
+      "rfm_segment": "Needs Attention",
+      "customer_count": 10562,
+      "total_revenue": 2327539.85,
+      "avg_recency_days": 219.93,
+      "avg_frequency": 1.0,
+      "avg_monetary": 220.37,
+      "avg_review_score": 3.92,
+      "customer_share_pct": 11.31,
+      "revenue_share_pct": 15.09
+    },
+    {
+      "rfm_segment": "Hibernating / Lost",
+      "customer_count": 22564,
+      "total_revenue": 1640757.21,
+      "avg_recency_days": 395.17,
+      "avg_frequency": 1.0,
+      "avg_monetary": 72.72,
+      "avg_review_score": 4.2,
+      "customer_share_pct": 24.17,
+      "revenue_share_pct": 10.64
+    },
+    {
+      "rfm_segment": "Promising New",
+      "customer_count": 14312,
+      "total_revenue": 781830.75,
+      "avg_recency_days": 89.2,
+      "avg_frequency": 1.0,
+      "avg_monetary": 54.63,
+      "avg_review_score": 4.26,
+      "customer_share_pct": 15.33,
+      "revenue_share_pct": 5.07
+    },
+    {
+      "rfm_segment": "About to Sleep",
+      "customer_count": 7500,
+      "total_revenue": 407714.32,
+      "avg_recency_days": 218.85,
+      "avg_frequency": 1.0,
+      "avg_monetary": 54.36,
+      "avg_review_score": 4.12,
+      "customer_share_pct": 8.03,
+      "revenue_share_pct": 2.64
+    },
+    {
+      "rfm_segment": "Champions",
+      "customer_count": 983,
+      "total_revenue": 366574.84,
+      "avg_recency_days": 87.68,
+      "avg_frequency": 2.18,
+      "avg_monetary": 372.91,
+      "avg_review_score": 4.28,
+      "customer_share_pct": 1.05,
+      "revenue_share_pct": 2.38
+    },
+    {
+      "rfm_segment": "Loyal Customers",
+      "customer_count": 826,
+      "total_revenue": 205112.52,
+      "avg_recency_days": 183.03,
+      "avg_frequency": 2.07,
+      "avg_monetary": 248.32,
+      "avg_review_score": 4.1,
+      "customer_share_pct": 0.88,
+      "revenue_share_pct": 1.33
+    }
+  ]
+}
