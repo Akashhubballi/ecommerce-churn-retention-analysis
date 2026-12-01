@@ -1,107 +1,192 @@
-# E-Commerce Customer Retention & Churn Analysis (Olist)
+# E-Commerce Customer Retention & Churn Analysis
 
-An industry-grade, end-to-end data analytics project analyzing **99,441 e-commerce orders** (**96,470 validated delivered orders**, **93,350 unique customers**, **R$ 15.42M revenue**) to diagnose customer churn, build monthly retention cohorts, execute RFM segmentation, quantify shipping-delay impacts on repeat purchases, and deliver an interactive Power BI dashboard.
+An end-to-end e-commerce analytics project using Python, SQL, Power BI and Streamlit to analyze customer purchasing behavior, retention, churn, RFM segmentation and delivery performance.
 
-**Tech Stack:** Python (Pandas, NumPy, Matplotlib, Seaborn) · MySQL 8.0 (CTEs, Window Functions, Views) · Jupyter Notebooks · Power BI (Star Schema & DAX)
+The project uses the Brazilian Olist e-commerce dataset to transform raw transaction data into actionable business insights through data cleaning, exploratory analysis, SQL analysis and interactive dashboards.
 
----
+## 🚀 Interactive Streamlit Dashboard
 
-## Project Architecture & Folder Structure
+The project includes an interactive Streamlit dashboard with six analytical sections:
+
+1. **Executive Overview** – Business KPIs, revenue trends and key findings.
+2. **Customer Churn** – Customer churn patterns by lifecycle, first-order category and review behavior.
+3. **Cohort Retention** – Monthly customer retention analysis and cohort heatmap.
+4. **RFM Segmentation** – Customer segmentation using Recency, Frequency and Monetary value.
+5. **Delivery Analysis** – Delivery performance and customer review impact.
+6. **Dataset Explorer** – Explore datasets, missing values and summary statistics.
+
+**Run the dashboard locally:**
+
+```bash
+pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+The dashboard opens at `http://localhost:8501`.
+
+**Live Dashboard:** Add your Streamlit deployment URL here after deployment.
+
+## 🎯 Project Objectives
+
+- Analyze customer purchasing and revenue trends.
+- Understand repeat purchase behavior and customer churn.
+- Perform monthly cohort retention analysis.
+- Segment customers using RFM methodology.
+- Evaluate delivery delays and their relationship with customer reviews.
+- Build analytical datasets for Power BI.
+- Present business insights through interactive dashboards.
+
+## 🛠️ Technology Stack
+
+| Category | Tools |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn, Plotly |
+| Database | MySQL 8.0 |
+| Query Language | SQL |
+| Business Intelligence | Power BI |
+| Interactive Dashboard | Streamlit |
+| Development | Jupyter Notebook, VS Code |
+| Version Control | Git, GitHub |
+
+## 📊 Key Business Findings
+
+| Metric | Result |
+|---|---:|
+| Total Validated Delivered Orders | 96,470 |
+| Unique Customers | 93,350 |
+| Total Delivered Revenue | R$ 15.42M |
+| Repeat Purchase Rate | 3.00% |
+| Median Time to Second Order | 76.8 days |
+| Mature Cohort Churn Rate | 98.39% |
+| Late Delivery Rate | 6.77% |
+| Delivery Delay / Review Correlation | -0.2674 |
+
+### Key Insights
+
+- The repeat purchase rate highlights an opportunity to improve customer retention.
+- Cohort analysis identifies substantial long-term customer drop-off.
+- RFM segmentation helps identify valuable customers and win-back opportunities.
+- Longer delivery delays are associated with lower customer review scores.
+- Delivery performance is an important factor to investigate when improving customer experience.
+
+## 📁 Project Structure
 
 ```text
 ecommerce-churn-retention-analysis/
-├── README.md
-├── requirements.txt
-├── .gitignore
+│
 ├── data/
-│   ├── raw/                                  # 7 Olist CSV datasets
-│   ├── processed/                            # Cleaned analytical CSVs & JSON audit summaries
-│   └── powerbi_exports/                      # Star-schema CSVs ready for Power BI Desktop
+│   ├── raw/                         # Original Olist datasets
+│   ├── processed/                   # Cleaned analytical datasets
+│   └── powerbi_exports/             # Power BI star-schema exports
+│
 ├── notebooks/
 │   ├── 01_data_cleaning_and_validation.ipynb
 │   ├── 02_exploratory_data_analysis.ipynb
 │   ├── 03_cohort_rfm_churn_analysis.ipynb
 │   └── 04_delivery_review_impact_analysis.ipynb
+│
 ├── src/
-│   ├── config.py                             # Paths, snapshot/churn constants
-│   ├── download_data.py                      # Stage 1: Dataset downloader & verifier
-│   ├── data_cleaning.py                      # Stage 2: Cleaning, timestamp validation, dedup
-│   ├── eda_analysis.py                       # Stage 3: Revenue, category, state & payment EDA
-│   ├── cohort_analysis.py                    # Stage 5: Monthly cohorts & reorder cadence
-│   ├── rfm_segmentation.py                   # Stage 6: Deterministic NTILE(5) RFM scoring
-│   ├── churn_analysis.py                     # Stage 7: 180-day churn & mature-cohort drivers
-│   ├── delivery_review_analysis.py           # Stage 8: Delay SLA vs review & repeat lift
-│   ├── load_to_mysql.py                      # Loads cleaned tables into MySQL 8.0
-│   ├── verify_python_sql_consistency.py      # Asserts 100% Python <-> SQL numerical parity
-│   ├── export_powerbi.py                     # Stage 9: Star-schema CSV exporter
-│   └── run_all.py                            # End-to-end pipeline orchestrator
+│   ├── config.py
+│   ├── download_data.py
+│   ├── data_cleaning.py
+│   ├── eda_analysis.py
+│   ├── cohort_analysis.py
+│   ├── rfm_segmentation.py
+│   ├── churn_analysis.py
+│   ├── delivery_review_analysis.py
+│   ├── load_to_mysql.py
+│   ├── verify_python_sql_consistency.py
+│   ├── export_powerbi.py
+│   └── run_all.py
+│
 ├── sql/
-│   ├── 01_schema_and_load.sql                # MySQL 8.0 DDL & vw_fact_orders_analytical
-│   ├── 02_business_eda_queries.sql           # Revenue, MoM growth, Pareto categories, states
-│   ├── 03_cohort_retention_mysql.sql         # Monthly cohort matrix & 2nd-order cadence
-│   ├── 04_rfm_and_churn_mysql.sql            # NTILE(5) RFM segments & churn lifecycle
-│   └── 05_delivery_review_mysql.sql          # Delivery delay SLA vs review & repeat rate
+│   ├── 01_schema_and_load.sql
+│   ├── 02_business_eda_queries.sql
+│   ├── 03_cohort_retention_mysql.sql
+│   ├── 04_rfm_and_churn_mysql.sql
+│   └── 05_delivery_review_mysql.sql
+│
 ├── powerbi/
-│   ├── dax_measures.dax                      # Complete DAX KPI & Time Intelligence library
-│   └── dashboard_design_guide.md             # 4-page Power BI layout, Star Schema & visuals
+│   ├── dax_measures.dax
+│   └── dashboard_design_guide.md
+│
 ├── reports/
-│   ├── figures/                              # 7 publication-grade 300 DPI PNG charts
-│   └── executive_insights_report.md          # Actionable business findings & recommendations
-└── docs/
-    ├── architecture.md                       # Pipeline diagram & methodological choices
-    └── github_upload_guide.md                # Git/GitHub publishing guide & resume bullets
+│   ├── figures/
+│   └── executive_insights_report.md
+│
+├── docs/
+│   ├── architecture.md
+│   └── github_upload_guide.md
+│
+├── streamlit_app.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
----
+## ⚙️ Installation & Setup
 
-## Verified Key Findings
+### 1. Clone the Repository
 
-| Metric / Analysis | Verified Result |
-| :--- | :--- |
-| **Delivered Orders / Unique Customers** | **96,470** orders across **93,350** unique delivered customers (`customer_unique_id`) |
-| **Total Delivered Revenue / AOV** | **R$ 15,421,226.31** \| Mean AOV **R$ 159.86** \| Median **R$ 105.28** |
-| **Repeat Purchase Rate** | **3.00%** (2,801 repeat customers vs. 90,549 one-time buyers) |
-| **Median Time to 2nd Order (1d+ gap)** | **76.8 days** (P75 = **179.6 days**, validating the 90d At-Risk & 180d Churn thresholds) |
-| **Top RFM Opportunity** | **Potential Loyalists**: 21,827 recent buyers (**R$ 5.16M**, 33.44% of revenue) |
-| **Top RFM Win-Back Pool** | **At Risk (High-Value)**: 14,776 customers (**R$ 4.53M**, avg LTV R$ 306.90) |
-| **Delivery Delay Impact on Reviews** | **4.30 ★** (Early >3d) vs. **1.72 ★** (Late 15d+), 1-star rate jumps **6.51% → 68.99%** (`r = -0.2674`) |
-| **Delivery Delay Impact on Retention** | Mature repeat rate drops **23.0% relative**: **4.04%** (On-Time/Early) vs. **3.11%** (Late) |
+```bash
+git clone https://github.com/Akashhubballi/ecommerce-churn-retention-analysis.git
+cd ecommerce-churn-retention-analysis
+```
 
----
+### 2. Create a Virtual Environment
 
-## Quickstart: Reproduce End-to-End
+```bash
+python -m venv venv
+```
 
-### 1. Install Dependencies
+Activate it on Windows:
+
 ```powershell
-python -m venv .venv
-.venv\Scripts\activate
+venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 2. Download Dataset & Run Complete Python + Verification Pipeline
-```powershell
+### 4. Download the Dataset and Run the Analytics Pipeline
+
+```bash
 python -m src.download_data
 python -m src.run_all
 ```
-This cleans all 7 raw CSVs, runs EDA, Cohort, RFM, Churn, and Delivery/Review analyses, generates all 7 charts in `reports/figures/`, **verifies 100% Python-vs-SQL parity**, and exports Power BI Star Schema tables to `data/powerbi_exports/`.
 
-### 3. Load into MySQL 8.0 & Execute SQL Business Queries
-```powershell
-set MYSQL_USER=root
-set MYSQL_PASSWORD=your_password
-set MYSQL_HOST=localhost
-set MYSQL_PORT=3306
-python -m src.load_to_mysql
+### 5. Launch the Streamlit Dashboard
+
+```bash
+python -m streamlit run streamlit_app.py
 ```
-Then open `sql/02_business_eda_queries.sql` through `sql/05_delivery_review_mysql.sql` in **MySQL Workbench 8.0** (or run via `mysql` CLI) against `olist_retention_db`.
 
-### 4. Build the Interactive Power BI Dashboard
-Follow [`powerbi/dashboard_design_guide.md`](powerbi/dashboard_design_guide.md) to connect `data/powerbi_exports/*.csv` into a Star Schema and paste the measures from [`powerbi/dax_measures.dax`](powerbi/dax_measures.dax).
+### 6. Power BI Dashboard
 
----
+Use the CSV files in `data/powerbi_exports/` and follow `powerbi/dashboard_design_guide.md` to build the Power BI star-schema dashboard.
 
-## Documentation & Reports
-- [Executive Insights Report](reports/executive_insights_report.md)
-- [Architecture & Methodological Decisions](docs/architecture.md)
-- [Power BI Dashboard Design Guide](powerbi/dashboard_design_guide.md)
-- [GitHub Upload Guide & Resume Bullets](docs/github_upload_guide.md)
+## 📈 Project Deliverables
+
+- Data cleaning and validation pipeline.
+- Exploratory data analysis.
+- Customer cohort retention analysis.
+- RFM customer segmentation.
+- Customer churn analysis.
+- Delivery and review impact analysis.
+- MySQL business analysis queries.
+- Power BI-ready star-schema exports.
+- Interactive Streamlit dashboard.
+- Executive insights report and visualizations.
+
+## 👨‍💻 Author
+
+**Akash Hubballi**
+
+- GitHub: https://github.com/Akashhubballi
+- LinkedIn: https://www.linkedin.com/in/akash-hubballi/
+
